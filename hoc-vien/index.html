@@ -916,6 +916,10 @@ async function dangNhap(e){
 }
 function dangXuat(){if(D&&D.khach){D=null;document.body.classList.remove("khach");document.body.classList.add("khoa");return}try{localStorage.removeItem(KHOA)}catch(_){}D=null;$("#app").innerHTML="";$("#mk").value="";document.body.classList.add("khoa");document.body.classList.remove("ph");scrollTo(0,0)}
 (async()=>{let mk="";try{mk=localStorage.getItem(KHOA)||""}catch(_){}
+ /* mo tu app phu huynh (tab Diem nang luc): #tra=SDT|NAM, tu dang nhap khong bat go lai (01/12/2026) */
+ const h0=location.hash.match(/^#tra=(\d{9,12})(?:\|(\d{4}))?/);
+ if(h0){history.replaceState(null,"",location.pathname+location.search+"#/");const s=chuanSdt(h0[1]);try{const d=await moSdt(s,h0[2]);try{localStorage.setItem(KHOA,"ph:"+s+"|"+h0[2])}catch(_){}moWeb(d);return}catch(_){cheDo("ph");$("#mk").value=s}}
+
  if(mk){try{if(mk.startsWith("ph:")&&mk.indexOf("|")<0)throw 0;moWeb(mk.startsWith("ph:")?await moSdt(...mk.slice(3).split("|")):await giaiMa(mk));return}catch(_){try{localStorage.removeItem(KHOA)}catch(__){}}}
  if(laCongKhai())moKhach();else $("#mk").focus()})();
 </script>
